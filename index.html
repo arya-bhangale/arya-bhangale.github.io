@@ -7,62 +7,36 @@
   <meta name="description" content="CAD and design portfolio! Check out my projects, renders, drawings, and build notes!" />
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="postcard/home.css">
 </head>
-
-<body>
-  <!-- Navbar -->
-  <header class="nav">
-    <div class="container nav-inner">
-      <nav class="links">
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Hero -->
-  <main id="top" class="hero">
-    <div class="container hero-grid">
-      <div>
-        <h1>Arya Bhangale</h1>
-        <p class="sub">
-          I design and build mechanical systems! Whether it be CAD models, drawings,
-          assemblies, and prototypes; here are some of my favorite projects and what
-          I've learned from them!
-        </p>
-
-        <div class="cta-row">
-          <a class="btn primary" href="#projects">View Projects</a>
-          <a class="btn" href="Arya_Bhangale_2025_Resume.pdf" target="_blank" rel="noopener">
-            Resume (PDF)
-          </a>
-        </div>
-
-        <div class="meta">
-          <span>📍 Purdue University, Class of 2029</span>
-        </div>
-      </div>
-
-      <div class="hero-card">
-        <div class="hero-img">
-          <div class="placeholder">
-            <img src="images/arya_rotor_render.png" alt="Photo of Blender Blade + Jar">
-          </div>
-        </div>
-        <div class="hero-card-footer">
-          <div>
-            <div class="small">Currently focused on</div>
-            <div class="strong">
-              Robotics • Design for Manufacturing • Medical Devices • Assistive Technology
-            </div>
-          </div>
-        </div>
+<body id="top">
+<header class="mast">
+  <a class="brand" href="#top">arya bhangale</a>
+  <nav aria-label="Main">
+    <a href="#projects">projects</a>
+    <a href="#experience">experience</a>
+    <a href="#about">about me</a>
+    <a href="#contact">contact</a>
+  </nav>
+  <a class="outline" href="mailto:aryasbhangale@gmail.com?subject=Resume%20request" aria-label="Request resume by email" title="Request resume by email">resume</a>
+</header>
+<div class="trim"></div>
+<main class="landing">
+  <div class="paper">
+    <div class="letter">
+      <h1><span>welcome to my</span>engineering<br>portfolio!</h1>
+      <div class="signature">arya bhangale
+        <small>Mechanical Engineering @ Purdue University</small>
+        <a class="outline" href="#projects">explore my work ↓</a>
       </div>
     </div>
-  </main>
-
+    <div class="art">
+      <img class="train" src="postcard/train.webp" alt="">
+      <img class="cancel" src="postcard/Postmark.svg" alt="West Lafayette, IN — Class of 2029">
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="postcard/still.svg"><img class="fountain" src="postcard/fountain.svg" alt="Purdue Engineering Fountain"></picture>
+    </div>
+  </div>
+</main>
 <section id="projects" class="section">
   <div class="container">
     <div class="section-head">
@@ -152,6 +126,14 @@
 </section>
 
   <!-- Skills -->
+  <section id="experience" class="section">
+    <div class="container">
+      <h2>Experience</h2>
+      <h3>R.A. Jones · Mechanical Engineering Co-op</h3>
+      <p>Fall 2026 · Covington, KY</p>
+      <p>I designed machine parts in SolidWorks, updated engineering drawings and helped assemble a top-load robot for packaging equipment.</p>
+    </div>
+  </section>
   <section id="skills" class="section alt">
     <div class="container">
       <div class="section-head">
