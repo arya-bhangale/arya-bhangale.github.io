@@ -8,6 +8,23 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="stylesheet" href="home.css">
+  <style>
+    #contact:has(.mail-note:not(:empty)) .muted { visibility:hidden }
+    #contact .copy-wrap .icon { fill:#a43d30 }
+    .mail-note {
+      position:absolute; bottom:calc(100% + 9px); left:50%;
+      transform:translateX(-50%) rotate(-2deg);
+      background:#fff9e9; color:#a43d30; border:1.5px solid #51392b;
+      border-radius:4px; padding:10px 14px 6px; white-space:nowrap;
+      font:700 21px/1.2 Gaegu,cursive; box-shadow:2px 3px 0 #51392b26;
+      z-index:2; pointer-events:none;
+    }
+    .mail-note:empty { display:none }
+    .mail-note::before {
+      content:""; position:absolute; inset:0 0 auto; height:5px;
+      background:repeating-linear-gradient(90deg,#ad4233 0 6px,#c8dfe5 6px 12px);
+    }
+  </style>
 </head>
 <body id="top">
 <header class="mast">
@@ -18,7 +35,7 @@
     <a href="#about">about me</a>
     <a href="#contact">contact</a>
   </nav>
-  <a class="outline" href="mailto:aryasbhangale@gmail.com?subject=Resume%20request" aria-label="Request resume by email" title="Request resume by email">resume</a>
+  <a class="outline" href="resume.pdf" target="_blank" rel="noopener" aria-label="Open resume PDF in a new tab">resume</a>
 </header>
 <div class="trim"></div>
 <main class="landing">
@@ -202,13 +219,13 @@
       <div class="contact-icons">
         <div class="copy-wrap">
           <button class="icon-btn" type="button"
-            onclick="copyEmail(this, 'aryasbhangale@gmail.com')"
+            onclick="copyEmail(this, 'abhangal@purdue.edu')"
             aria-label="Copy email">
             <svg viewBox="0 0 24 24" class="icon">
               <path d="M20 6v12H4V6l8 6 8-6z"/>
             </svg>
           </button>
-          <span class="copied-badge">Copied!</span>
+          <span class="mail-note" role="status" aria-live="polite"></span>
         </div>
 
         <a class="icon-btn" href="https://www.linkedin.com/in/arya-bhangale"
@@ -222,13 +239,18 @@
   </section>
 
   <script>
-    function copyEmail(btn, email) {
-      navigator.clipboard.writeText(email).then(() => {
-        const badge = btn.parentElement.querySelector(".copied-badge");
-        badge.classList.remove("show");
-        void badge.offsetWidth;
-        badge.classList.add("show");
-      });
+    let hideNote;
+    async function copyEmail(btn, email) {
+      const note = btn.parentElement.querySelector(".mail-note");
+      clearTimeout(hideNote);
+      try {
+        await navigator.clipboard.writeText(email);
+        note.textContent = "email copied!";
+        hideNote = setTimeout(() => note.textContent = "", 2200);
+      } catch {
+        note.textContent = "";
+        window.prompt("Copy my email address", email);
+      }
     }
   </script>
 </body>
