@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arya Bhangale | Design Portfolio</title>
+  <meta name="description" content="CAD and design portfolio! Check out my projects, renders, drawings, and build notes!" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="home.css">
+  <style>
+    #contact:has(.mail-note:not(:empty)) .muted { visibility:hidden }
+    #contact .copy-wrap .icon { fill:#a43d30 }
+    .mail-note {
+      position:absolute; bottom:calc(100% + 9px); left:50%;
+      transform:translateX(-50%) rotate(-2deg);
+      background:#fff9e9; color:#a43d30; border:1.5px solid #51392b;
+      border-radius:4px; padding:10px 14px 6px; white-space:nowrap;
+      font:700 21px/1.2 Gaegu,cursive; box-shadow:2px 3px 0 #51392b26;
+      z-index:2; pointer-events:none;
+    }
+    .mail-note:empty { display:none }
+    .mail-note::before {
+      content:""; position:absolute; inset:0 0 auto; height:5px;
+      background:repeating-linear-gradient(90deg,#ad4233 0 6px,#c8dfe5 6px 12px);
+    }
+  </style>
+</head>
+<body id="top">
+<header class="mast">
+  <a class="brand" href="#top">arya bhangale</a>
+  <nav aria-label="Main">
+    <a href="#projects">projects</a>
+    <a href="#experience">experience</a>
+    <a href="#about">about me</a>
+    <a href="#contact">contact</a>
+  </nav>
+  <a class="outline" href="resume.pdf" target="_blank" rel="noopener" aria-label="Open resume PDF in a new tab">resume</a>
+</header>
+<div class="trim"></div>
+<main class="landing">
+  <div class="paper">
+    <div class="letter">
+      <h1><span>welcome to my</span>engineering<br>portfolio!</h1>
+      <div class="signature">arya bhangale
+        <small>Mechanical Engineering @ Purdue University</small>
+        <a class="outline" href="#projects">explore my work ↓</a>
+      </div>
+    </div>
+    <div class="art">
+      <img class="train" src="train.webp" alt="">
+      <img class="cancel" src="Postmark.svg" alt="West Lafayette, IN — Class of 2029">
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="still.svg"><img class="fountain" src="fountain.svg" alt="Purdue Engineering Fountain"></picture>
+    </div>
+  </div>
+</main>
+<section id="projects" class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Projects</h2>
+    </div>
+
+    <div class="grid">
+
+      <!-- Turtle -->
+      <article class="card">
+        <a class="card-img" href="projects/turtle.html">
+          <img src="projects/turtle/cover.webp" alt="Turtle pushing itself upright with its orange arm">
+        </a>
+        <div class="card-body">
+          <h3>Self-righting robot</h3>
+          <p class="tags">CAD • MuJoCo • Python</p>
+          <p class="desc">Can one motor flip a robot back onto its feet? I tested a folding arm on a beveled chassis.</p>
+          <div class="card-actions">
+            <a class="btn small" href="projects/turtle.html">Explore the simulation</a>
+            <a class="btn small" href="projects/turtle.html#design">CAD + files</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 1 -->
+      <article class="card">
+        <div class="card-img">
+          <img src="images/blender_assembly.png" alt="Blender CAD render">
+        </div>
+        <div class="card-body">
+          <h3>Elbow Air Assembly</h3>
+          <p class="tags">NX • Assemblies • Constraints • Exploded View</p>
+          <p class="desc">An elbow air engine enclosed inside a blender base.</p>
+          <ul class="bullets">
+            <li>Key skill: assembly constraints & interference checks</li>
+            <li>Deliverables: render set + exploded view</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn small" href="projects/elbow-air-assembly.html">Drawings</a>
+            <a class="btn small ghost" href="projects/air-engine-renders.html" target="_blank">Engineering Files + Renders</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="card">
+        <div class="card-img">
+          <img src="images/wheelrimisometricrender.png" alt="Wheel Rim CAD render">
+        </div>
+        <div class="card-body">
+          <h3>Wheel Rim</h3>
+          <p class="tags">Design • Drawings • Rendering</p>
+          <p class="desc">Unique wheel rim design focused on manufacturability.</p>
+          <ul class="bullets">
+            <li>Key skill: DFM</li>
+            <li>Deliverables: drawings + renders</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn small" href="projects/wheel-rim.html">Drawings</a>
+            <a class="btn small ghost" href="projects/wheel-rim-renders.html" target="_blank">Engineering Files + Renders</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="card">
+        <div class="card-img">
+          <img src="images/rendered_assembled_gyroscope.jpg" alt="Gyroscope CAD render">
+        </div>
+        <div class="card-body">
+          <h3>Gyroscope</h3>
+          <p class="tags">Design • Assembly • Rendering</p>
+          <p class="desc">Designed a gyroscope using multi-part assemblies.</p>
+          <ul class="bullets">
+            <li>Key skill: assemblies, 3D printing</li>
+            <li>Deliverables: renders + CAD models</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn small" href="projects/gyroscope.html">Drawings</a>
+            <a class="btn small ghost" href="projects/gyroscope-renders.html">Engineering Files + Renders</a>
+          </div>
+        </div>
+      </article>
+<!-- Project 4 -->
+      <article class="card">
+        <div class="card-img">
+          <img src="images/IMG_8904.jpg" alt="Odyssey Robot Photo">
+        </div>
+        <div class="card-body">
+          <h3>Odyssey</h3>
+          <p class="tags">Design • Assembly</p>
+          <p class="desc">As a part of my FIRST Robotics Competition Team 1923, The MidKnight Inventors, we worked to design a robot for our 2025 competition season. 
+            Creating this robot involved weeks of prototyping, CAD, testing designs, and fabrication before we came to our final design.
+            And it didn't stop there! Through our competition season, we kept iterating to make it even more efficient and better at what it was supposed to do.</p>
+          <div class="card-actions">
+            <a class="btn small" href="projects/FRC1923.html">Engineering Files</a>
+          </div>
+        </div>
+      </article>
+<!-- wrapper starts-->
+    </div> 
+  </div>
+</section>
+
+  <!-- Skills -->
+  <section id="experience" class="section">
+    <div class="container">
+      <h2>Experience</h2>
+      <h3>R.A. Jones · Mechanical Engineering Co-op</h3>
+      <p>Fall 2026 · Covington, KY</p>
+      <p>I designed machine parts in SolidWorks, updated engineering drawings and helped assemble a top-load robot for packaging equipment.</p>
+    </div>
+  </section>
+  <section id="skills" class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Skills</h2>
+        <p>Tools + design capabilities.</p>
+      </div>
+
+      <div class="skills">
+        <div class="skill">
+          <h3>CAD</h3>
+          <ul>
+            <li>Siemens NX (parts, assemblies, drawings)</li>
+            <li>SolidWorks / Fusion 360</li>
+            <li>Parametric modeling</li>
+          </ul>
+        </div>
+
+        <div class="skill">
+          <h3>Design</h3>
+          <ul>
+            <li>Mechanisms & linkage concepts</li>
+            <li>GD&T fundamentals</li>
+          </ul>
+        </div>
+
+        <div class="skill">
+          <h3>Build / Prototype</h3>
+          <ul>
+            <li>3D printing</li>
+            <li>Assembly + fit checks</li>
+            <li>Testing + iteration</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+  <div class="container about">
+
+    <!-- Text -->
+    <div>
+      <h2>About</h2>
+      <p>
+        Hi! I'm Arya Bhangale and I’m a Sophomore in Mechanical Engineering Student at Purdue University. I'm interested in researching and designing assistive
+        technology, along with the automotion industry. I enjoy taking projects from concept
+        to clean CAD, drawings, and then finally to physical builds!
+      </p>
+    </div>
+
+    <!-- Image -->
+    <div class="about-img">
+      <img src="images/DSC_1056_Original.jpg" alt="Photo of Arya">
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- Contact -->
+  <section id="contact" class="section alt">
+    <div class="container contact-center">
+      <h2>Contact</h2>
+      <p class="muted">Best way to reach me:</p>
+
+      <div class="contact-icons">
+        <div class="copy-wrap">
+          <button class="icon-btn" type="button"
+            onclick="copyEmail(this, 'abhangal@purdue.edu')"
+            aria-label="Copy email">
+            <svg viewBox="0 0 24 24" class="icon">
+              <path d="M20 6v12H4V6l8 6 8-6z"/>
+            </svg>
+          </button>
+          <span class="mail-note" role="status" aria-live="polite"></span>
+        </div>
+
+        <a class="icon-btn" href="https://www.linkedin.com/in/arya-bhangale"
+           target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" class="icon">
+            <path d="M4 3a2 2 0 100 4 2 2 0 000-4zm0 6h4v12H4zM10 9h4v2h.1c.6-1.1 2-2.3 4.1-2.3 4.4 0 5.2 2.9 5.2 6.7V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8-1.7 0-2 1.3-2 2.7V21h-4z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let hideNote;
+    async function copyEmail(btn, email) {
+      const note = btn.parentElement.querySelector(".mail-note");
+      clearTimeout(hideNote);
+      try {
+        await navigator.clipboard.writeText(email);
+        note.textContent = "email copied!";
+        hideNote = setTimeout(() => note.textContent = "", 2200);
+      } catch {
+        note.textContent = "";
+        window.prompt("Copy my email address", email);
+      }
+    }
+  </script>
+</body>
+</html>
