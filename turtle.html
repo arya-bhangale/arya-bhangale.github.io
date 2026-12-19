@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turtle • Self-righting robot | Arya Bhangale</title>
+<meta name="description" content="Explore the mechanics of a one-motor self-righting robot with recorded MuJoCo simulations, CAD and Python.">
+<link rel="icon" href="favicon.png"><link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="images/page.css">
+<script defer src="images/data.js"></script><script defer src="images/player.js"></script>
+</head>
+<body>
+<header class="mast"><a class="brand" href="index.html">arya bhangale</a><a href="index.html#projects">← all projects</a></header><div class="trim"></div>
+<main>
+<div class="intro"><div><small>robotics &nbsp; / &nbsp; simulation study</small>
+<h1>self-righting robot</h1>
+<p>I wanted to see how little hardware it takes to flip a robot back over. Turtle uses one motor and a U-shaped arm. As the arm presses into the ground, the chassis rolls over its beveled edge.</p></div>
+<a href="#design" class="hand">see the CAD ↓</a></div>
+<section class="paperbox" id="test">
+<div class="top"><h2>try a flip!</h2><span id="status" role="status"></span></div>
+<p>Start with 0.20 N·m, then try 0.35. Each combination replays a recorded MuJoCo run from the same upside-down start.</p>
+<div class="cols">
+<div><div class="stage">
+<svg viewBox="0 0 460 236" role="img" aria-label="Side view of the simulated chassis and rotating fork">
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#b4a98f"/></pattern></defs>
+<path d="M0 211H460" stroke="#493627" stroke-width="1.6"/><rect y="212" width="460" height="9" fill="url(#hatch)"/>
+<g transform="translate(130 211) scale(1 -1)"><g id="shell" stroke="#352c24" stroke-width="1.8" stroke-linejoin="round">
+<path d="M-75 -15L-55 -35H55L75 -15V15L55 35H-55L-75 15Z" fill="#467e9e"/>
+<path d="M-51 32H51" stroke="#95ecce" stroke-width="5"/>
+<g id="arm"><path d="M0 0H125" stroke-width="14" stroke-linecap="round"/><path d="M0 0H125" stroke="#ff993d" stroke-width="11" stroke-linecap="round"/>
+<circle r="12" fill="#ff993d"/><circle r="4" fill="#503e31"/><circle cx="125" r="5.8" fill="#f78325"/></g>
+</g></g></svg></div>
+<div class="controls"><button id="play">Play</button><input id="time" type="range" min="0" max="399" value="92" aria-label="Simulation time"><output id="stamp"></output></div>
+</div>
+<div class="settings">
+<label>Stall torque (N·m)<select id="torque"><option>0.2</option><option>0.25</option><option>0.3</option><option>0.35</option><option>0.5</option><option selected>0.65</option></select></label>
+<label>No-load speed (rad/s)<select id="speed"><option>3</option><option>4.5</option><option selected>6</option></select></label>
+<label>Sliding friction (μ)<select id="mu"><option>0.4</option><option selected>0.75</option><option>1</option></select></label>
+<button id="save">Download this run ↓</button></div></div>
+<hr>
+<div class="top"><h2>what happened?</h2><select id="measure" aria-label="Chart measurement"><option>Chassis tilt</option><option>Arm tracking</option><option>Motor torque</option><option>Arm speed</option><option>Accelerometer Z</option></select></div>
+<div id="readout"></div>
+<svg id="plot" viewBox="0 0 680 180" role="img" aria-label="Selected measurement over four seconds"></svg>
+<p id="note"></p>
+<noscript>Enable JavaScript to replay the runs, or download the CSV below.</noscript>
+</section>
+<section class="notes"><div><small>01 &nbsp; / &nbsp; control</small><h2>how it knows to flip</h2>
+<p>At startup, Python averages 100 readings from the simulated accelerometer. If the average Z reading falls below −8.5 m/s², the controller sends the arm toward 173°, holds briefly, then brings it home.</p>
+<p>Every millisecond, a PD controller compares the target with the simulated encoder angle and accounts for arm speed. Available drive torque falls as the motor speeds up. MuJoCo calculates the resulting motion and ground contact.</p></div>
+<div><small>02 &nbsp; / &nbsp; results</small><h2>where it gets stuck</h2>
+<p>Turtle recovered in <strong>27 of the original 36 runs</strong>. All nine failures occurred at 0.20 N·m. I added 18 trials at intermediate torques to see where performance changed.</p>
+<table><thead><tr><th>Stall torque</th><th>Successful flips</th></tr></thead><tbody id="results"></tbody></table>
+<p>Each row covers three speeds and three friction settings. To pass, the body had to stay within 10° of upright and the arm within 5° of home for the last half-second.</p></div></section>
+<section class="paperbox" id="design"><small>03 &nbsp; / &nbsp; mechanical design</small><h2>inside the shell</h2>
+<a href="images/TurtleLayout.png"><img src="images/TurtleLayout.png" alt="Dimensioned layout showing a 150 × 120 × 70 mm chassis, 125 mm arm and removable motor plate" loading="lazy"></a>
+<p>The fork clears each side by 5 mm. I left space for a removable motor plate and electronics tray so I can explore a two-axis robot later. The current design handles falls onto its back. It stays on its side in a sideways test.</p>
+<p><strong>Next step</strong> · Measure the mass distribution, choose a motor and design the shaft connection. The 445 g mass and motor curve are estimates. Hardware testing is still ahead.</p>
+<div class="files"><a href="images/Turtle.step" download>CAD · STEP ↓</a><a href="TurtleRobot.zip" download>Full project · ZIP ↓</a><a href="images/sweep.csv" download>Original 36 tests ↓</a></div>
+<details><summary>How to reproduce the runs</summary>
+<p>Extract the project ZIP and open the Simulation folder in a Windows terminal with Python 3.12. Run these commands one at a time.</p>
+<pre>py -m pip install -r requirements.txt
+py simulate.py
+py sweep.py</pre>
+<p><a href="images/turtle.xml">turtle.xml</a> defines the physics. The meshes folder supplies visual geometry. <a href="images/simulate.py" download>simulate.py</a> writes 400 samples at 100 Hz to run.csv, replacing the previous run. <a href="images/example.csv" download>example.csv</a> is the reference trace. <a href="images/sweep.py" download>sweep.py</a> tests the original grid and writes sweep.csv.</p>
+<p>For the expanded grid, add 0.25 and 0.30 to the torque list in sweep.py. The replay shows a side projection sampled at 25 Hz. Charts use the 100 Hz log.</p></details></section>
+<footer><a href="index.html#projects">← back to projects</a><a href="#test">try another run ↑</a></footer>
+</main></body></html>
