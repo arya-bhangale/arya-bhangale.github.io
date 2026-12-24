@@ -7,6 +7,13 @@
 <link rel="icon" href="favicon.png"><link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="images/page.css">
 <script defer src="images/data.js"></script><script defer src="images/player.js"></script>
+<style>
+.cad-views{display:grid;grid-template-columns:1fr 1.59fr;gap:18px}
+.cad-views figure{margin:0;min-width:0}
+.cad-views img{height:auto;border-radius:6px}
+.cad-views figcaption{margin-top:6px;font-size:.9rem}
+@media(max-width:680px){.cad-views{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header class="mast"><a class="brand" href="index.html">arya bhangale</a><a href="index.html#projects">← all projects</a></header><div class="trim"></div>
@@ -50,8 +57,11 @@
 <p>Turtle recovered in <strong>27 of the original 36 runs</strong>. All nine failures occurred at 0.20 N·m. I added 18 trials at intermediate torques to see where performance changed.</p>
 <table><thead><tr><th>Stall torque</th><th>Successful flips</th></tr></thead><tbody id="results"></tbody></table>
 <p>Each row covers three speeds and three friction settings. To pass, the body had to stay within 10° of upright and the arm within 5° of home for the last half-second.</p></div></section>
-<section class="paperbox" id="design"><small>03 &nbsp; / &nbsp; mechanical design</small><h2>inside the shell</h2>
-<a href="images/TurtleLayout.png"><img src="images/TurtleLayout.png" alt="Dimensioned layout showing a 150 × 120 × 70 mm chassis, 125 mm arm and removable motor plate" loading="lazy"></a>
+<section class="paperbox" id="design"><small>03 &nbsp; / &nbsp; mechanical design</small><h2>CAD views</h2>
+<div class="cad-views">
+<figure><a href="images/turtle-top.webp"><img src="images/turtle-top.webp" alt="Turtle from above with the orange fork around the open chassis and electronics" loading="lazy"></a><figcaption>Top view</figcaption></figure>
+<figure><a href="images/turtle-side.webp"><img src="images/turtle-side.webp" alt="Turtle from the side showing the fork pivot and beveled chassis" loading="lazy"></a><figcaption>Side view</figcaption></figure>
+</div>
 <p>The fork clears each side by 5 mm. I left space for a removable motor plate and electronics tray so I can explore a two-axis robot later. The current design handles falls onto its back. It stays on its side in a sideways test.</p>
 <p><strong>Next step</strong> · Measure the mass distribution, choose a motor and design the shaft connection. The 445 g mass and motor curve are estimates. Hardware testing is still ahead.</p>
 <div class="files"><a href="images/Turtle.step" download>CAD · STEP ↓</a><a href="TurtleRobot.zip" download>Full project · ZIP ↓</a><a href="images/sweep.csv" download>Original 36 tests ↓</a></div>
